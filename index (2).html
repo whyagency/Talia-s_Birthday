@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday Talia</title>
+<meta name="theme-color" content="#2a1650">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#2a1650; --bg2:#3a2068; --bone:#fff6ea; --muted:#d9c8f0;
+  --plum:#d94fa0; --plum-hi:#ff7cc4; --line:#5a3a92; --gold:#ffd36e; --teal:#62e6d4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(circle at 15% 20%,rgba(255,124,196,.28),transparent 45%),
+    radial-gradient(circle at 85% 35%,rgba(98,230,212,.18),transparent 45%),
+    radial-gradient(ellipse at 50% -10%,#5a2f9c 0%,var(--bg) 65%) fixed;
+  color:var(--bone);font-family:'Cormorant Garamond',serif;font-size:1.15rem;
+  overflow-x:hidden;min-height:100vh;
+}
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 1.25rem 5rem;overflow:hidden}
+.moon{position:absolute;top:7%;right:9%;width:clamp(90px,16vw,190px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff9df,#ffe29a 55%,#f5b95c);
+  box-shadow:0 0 110px 35px rgba(255,211,110,.35);opacity:.95}
+.moon::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 30% 40%,rgba(0,0,0,.12) 0 8%,transparent 9%),
+             radial-gradient(circle at 62% 62%,rgba(0,0,0,.10) 0 11%,transparent 12%),
+             radial-gradient(circle at 70% 28%,rgba(0,0,0,.08) 0 6%,transparent 7%)}
+.web{position:absolute;top:0;left:0;width:clamp(150px,28vw,320px);opacity:.55;pointer-events:none}
+.web.r{left:auto;right:0;transform:scaleX(-1)}
+.thread{position:absolute;top:0;left:18%;width:2px;background:linear-gradient(var(--muted),var(--muted));opacity:.7;
+  height:22vh;transform-origin:top center;animation:sway 5s ease-in-out infinite}
+.thread svg{position:absolute;bottom:-26px;left:50%;transform:translateX(-50%)}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.bat{position:absolute;fill:#7b4bc4;animation:fly linear infinite}
+.confetti{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:9px;height:14px;opacity:.9;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:clamp(76px,16vw,110px);aspect-ratio:1;border-radius:50%;
+  margin-bottom:1rem;font-family:'UnifrakturCook',cursive;font-size:clamp(2.2rem,6vw,3.4rem);color:#3a1a00;
+  background:radial-gradient(circle at 35% 30%,#fff2b8,var(--gold) 55%,#e8a233);
+  box-shadow:0 0 0 4px rgba(255,255,255,.2),0 0 40px rgba(255,211,110,.7);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.bat.b1{top:20%;width:46px;animation-duration:19s}
+.bat.b2{top:34%;width:30px;animation-duration:26s;animation-delay:-9s}
+.bat.b3{top:12%;width:38px;animation-duration:22s;animation-delay:-4s}
+@keyframes fly{from{left:-80px;transform:translateY(0)}50%{transform:translateY(-30px)}to{left:calc(100% + 80px);transform:translateY(10px)}}
+.eyebrow{font-family:'Cinzel',serif;letter-spacing:.45em;text-transform:uppercase;color:var(--muted);font-size:clamp(.7rem,2.2vw,.95rem);margin-bottom:1rem}
+h1{font-family:'UnifrakturCook',cursive;font-weight:700;line-height:.95;font-size:clamp(3rem,13vw,9rem);
+  text-shadow:0 0 40px rgba(255,124,196,.5),0 4px 0 #1a0b38}
+h1 .name{display:block;font-size:1.25em;
+  background:linear-gradient(90deg,var(--plum-hi),var(--gold),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 0 #1a0b38) drop-shadow(0 0 24px rgba(255,124,196,.6))}
+.age{margin:1.6rem auto 0;display:flex;align-items:center;gap:1rem;justify-content:center;font-family:'Cinzel',serif;color:var(--bone);letter-spacing:.25em;font-size:clamp(.85rem,2.6vw,1.2rem)}
+.age::before,.age::after{content:"";width:clamp(30px,9vw,90px);height:1px;background:linear-gradient(90deg,transparent,var(--plum-hi))}
+.age::after{transform:scaleX(-1)}
+.lead{max-width:34rem;margin:1.6rem auto 0;color:var(--muted);font-style:italic;font-size:clamp(1.05rem,3.2vw,1.35rem)}
+.cta{margin-top:2.2rem;display:inline-block;padding:.9rem 2.2rem;border:1px solid var(--plum-hi);color:var(--bone);text-decoration:none;
+  font-family:'Cinzel',serif;letter-spacing:.2em;text-transform:uppercase;font-size:.85rem;transition:.3s;background:rgba(123,45,91,.15)}
+.cta:hover{background:var(--plum);box-shadow:0 0 30px rgba(184,73,138,.5)}
+.fog{position:absolute;left:0;right:0;bottom:0;height:14vh;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.card .ph{background:#3a2068}
+.dl:hover,.cta:hover,.allbtn:hover{background:var(--plum)}
+.cta,.allbtn{background:linear-gradient(90deg,rgba(255,124,196,.3),rgba(255,211,110,.25));border-color:var(--gold)}
+.card::before,.card::after{color:var(--gold)}
+.divider,footer b{color:var(--gold)}
+.tombs{position:absolute;bottom:0;left:0;right:0;height:80px;opacity:.9}
+/* ---------- GALLERY ---------- */
+section.gallery{max-width:1250px;margin:0 auto;padding:3rem 1rem 5rem}
+.sec-title{text-align:center;margin-bottom:.4rem;font-family:'UnifrakturCook',cursive;font-size:clamp(2rem,7vw,3.4rem)}
+.sec-sub{text-align:center;color:var(--muted);font-style:italic;margin-bottom:2.5rem}
+.divider{display:flex;justify-content:center;margin:0 auto 1rem;color:var(--plum-hi);letter-spacing:.6em;font-size:1rem}
+.grid{--rowh:270px;display:flex;flex-wrap:wrap;gap:1.25rem}
+.grid::after{content:"";flex-grow:1000;margin-left:-1.25rem}
+.state{flex:1 1 100%;text-align:center;color:var(--muted);font-style:italic;margin:2rem 0}
+.card{--r:1.5;flex:calc(var(--r)*100) 1 calc(var(--r)*var(--rowh));min-width:0;background:var(--bg2);border:1px solid var(--line);position:relative;
+  transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-3px);border-color:var(--plum);box-shadow:0 12px 40px rgba(0,0,0,.6),0 0 24px rgba(123,45,91,.25)}
+.card::before,.card::after{content:"✦";position:absolute;color:var(--plum-hi);font-size:.7rem;z-index:2;opacity:.8}
+.card::before{top:6px;left:8px}.card::after{top:6px;right:8px}
+.card .ph{display:block;position:relative;width:100%;aspect-ratio:var(--r);cursor:zoom-in;background:#34205e;overflow:hidden}
+.card .ph img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:opacity .5s;opacity:0}
+.card .ph img.loaded{opacity:1}
+.dl{display:flex;align-items:center;justify-content:center;gap:.55rem;width:100%;padding:.8rem;border:0;border-top:1px solid var(--line);
+  background:transparent;color:var(--bone);font-family:'Cinzel',serif;letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;cursor:pointer;transition:.25s}
+.dl:hover{background:var(--plum);}
+.dl svg{width:16px;height:16px}
+.dl[disabled]{opacity:.6;cursor:wait}
+.allwrap{text-align:center;margin-top:1.5rem}
+.allbtn{padding:.9rem 2rem;border:1px solid var(--plum-hi);background:rgba(123,45,91,.15);color:var(--bone);font-family:'Cinzel',serif;letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;cursor:pointer;transition:.3s}
+.allbtn:hover{background:var(--plum)}
+.allnote{color:var(--muted);font-size:.95rem;margin-top:.6rem;font-style:italic}
+footer{text-align:center;padding:3rem 1rem 4rem;color:var(--muted);border-top:1px solid var(--line);font-style:italic}
+footer b{font-family:'UnifrakturCook',cursive;font-size:1.8rem;color:var(--plum-hi);font-weight:700;display:block;margin-bottom:.3rem;font-style:normal}
+/* ---------- LIGHTBOX ---------- */
+.lb{position:fixed;inset:0;background:rgba(5,3,9,.96);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:50;padding:1rem}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:calc(100svh - 150px);object-fit:contain;border:1px solid var(--line)}
+.lb .bar{display:flex;gap:.8rem;margin-top:1rem;flex-wrap:wrap;justify-content:center}
+.lb .dl{width:auto;padding:.8rem 1.6rem;border:1px solid var(--plum-hi);background:rgba(123,45,91,.2)}
+.lb .x,.lb .nav{position:absolute;background:none;border:0;color:var(--bone);font-size:2.4rem;cursor:pointer;padding:.5rem 1rem;opacity:.8}
+.lb .x{top:.5rem;right:.8rem}
+.lb .nav.p{left:.2rem;top:50%}.lb .nav.n{right:.2rem;top:50%}
+.lb .x:hover,.lb .nav:hover{color:var(--plum-hi);opacity:1}
+@media (max-width:600px){.grid{--rowh:190px;gap:.75rem}.grid::after{margin-left:-.75rem}.moon{top:4%;right:5%}.thread{left:10%}.lb .nav{top:auto;bottom:.6rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="moon"></div>
+
+  <svg class="web" viewBox="0 0 200 200" fill="none" stroke="#efe8dc" stroke-width="1.2">
+    <path d="M0 0 L200 0 M0 0 L200 60 M0 0 L200 130 M0 0 L170 200 M0 0 L90 200 M0 0 L0 200"/>
+    <path d="M30 0 Q22 22 0 30 M70 0 Q50 50 0 70 M110 0 Q80 80 0 110 M150 0 Q105 105 0 150 M190 0 Q135 135 0 190"/>
+  </svg>
+  <svg class="web r" viewBox="0 0 200 200" fill="none" stroke="#efe8dc" stroke-width="1.2">
+    <path d="M0 0 L200 0 M0 0 L200 60 M0 0 L200 130 M0 0 L170 200 M0 0 L90 200 M0 0 L0 200"/>
+    <path d="M30 0 Q22 22 0 30 M70 0 Q50 50 0 70 M110 0 Q80 80 0 110 M150 0 Q105 105 0 150 M190 0 Q135 135 0 190"/>
+  </svg>
+
+  <div class="thread" aria-hidden="true">
+    <svg width="34" height="30" viewBox="0 0 34 30" fill="#05030a" stroke="#6d5a7d" stroke-width="1">
+      <ellipse cx="17" cy="19" rx="6" ry="7"/><circle cx="17" cy="10" r="4"/>
+      <path d="M11 16 L1 8 M11 19 L0 20 M12 23 L3 29 M23 16 L33 8 M23 19 L34 20 M22 23 L31 29" fill="none"/>
+    </svg>
+  </div>
+
+  <svg class="bat b1" viewBox="0 0 64 28" aria-hidden="true"><path d="M32 8c-3 0-4 3-6 3-3 0-5-5-10-6C10 4 4 6 0 10c5 0 7 3 8 6 3-2 6-1 8 2 2-2 5-2 7 1 2-1 4 1 5 6 1-5 3-7 4-6 2-3 5-3 7-1 2-3 5-4 8-2 1-3 3-6 8-6-4-4-10-6-16-5-5 1-7 6-10 6-2 0-3-3-6-3z"/></svg>
+  <svg class="bat b2" viewBox="0 0 64 28" aria-hidden="true"><path d="M32 8c-3 0-4 3-6 3-3 0-5-5-10-6C10 4 4 6 0 10c5 0 7 3 8 6 3-2 6-1 8 2 2-2 5-2 7 1 2-1 4 1 5 6 1-5 3-7 4-6 2-3 5-3 7-1 2-3 5-4 8-2 1-3 3-6 8-6-4-4-10-6-16-5-5 1-7 6-10 6-2 0-3-3-6-3z"/></svg>
+  <svg class="bat b3" viewBox="0 0 64 28" aria-hidden="true"><path d="M32 8c-3 0-4 3-6 3-3 0-5-5-10-6C10 4 4 6 0 10c5 0 7 3 8 6 3-2 6-1 8 2 2-2 5-2 7 1 2-1 4 1 5 6 1-5 3-7 4-6 2-3 5-3 7-1 2-3 5-4 8-2 1-3 3-6 8-6-4-4-10-6-16-5-5 1-7 6-10 6-2 0-3-3-6-3z"/></svg>
+
+  <div style="position:relative;z-index:2">
+    <div class="badge">12</div>
+    <p class="eyebrow">A Spooky-Sparkly Celebration</p>
+    <h1>Happy Birthday <span class="name">Talia</span></h1>
+    <div class="age">TWELVE YEARS OF MISCHIEF</div>
+    <p class="lead">Your party was wonderfully wicked. Here are all the memories, ready for you to keep forever.</p>
+    <a class="cta" href="#photos">Enter the Gallery</a>
+  </div>
+
+  <svg class="tombs" viewBox="0 0 1200 80" preserveAspectRatio="none" fill="#3a2068" aria-hidden="true">
+    <path d="M0 80V55h60v-12q15-18 30 0v12h50V38h14v-8h-6V22h6v-8h8v8h6v8h-6v8h14v17h80V50q15-20 30 0v5h70V30h4V14l8-12 8 12v16h4v25h90V48q12-16 24 0v7h70V40h10V30h8v10h10v15h110V45q14-20 28 0v10h60V34h6V24h8v10h6v21h80V52q14-18 28 0v3h90V38h12v-6h-4v-8h4v-8h8v8h4v8h-4v6h12v17h90V50q14-18 28 0v5h50v25z"/>
+  </svg>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <div class="fog"></div>
+</header>
+
+<section class="gallery" id="photos">
+  <div class="divider">✦ ✦ ✦</div>
+  <h2 class="sec-title">The Memories</h2>
+  <p class="sec-sub">Tap any photo to see it bigger. Press <em>Download</em> to keep it.</p>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="allwrap">
+    <button class="allbtn" id="allBtn">Download All Photos</button>
+    <p class="allnote" id="allNote">Photos will download one by one. If your phone asks, tap “Allow”.</p>
+  </div>
+</section>
+
+<footer>
+  <b>Talia</b>
+  Twelve looks wonderful on you. Happy Birthday!
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <button class="x" id="lbX" aria-label="Close">×</button>
+  <button class="nav p" id="lbP" aria-label="Previous">‹</button>
+  <img id="lbImg" alt="">
+  <button class="nav n" id="lbN" aria-label="Next">›</button>
+  <div class="bar"><button class="dl" id="lbDl"></button></div>
+</div>
+
+<script>
+/* =========================================================
+   1) ADD YOUR PHOTO LINKS HERE (one line per photo)
+   Easiest: just paste the direct link of each photo:
+     "https://your-host.com/photos/001.jpg",
+   Faster page (recommended): small preview + full-quality download:
+     { thumb: "https://.../001-small.jpg", full: "https://.../001.jpg" },
+   Google Drive file (share as "Anyone with the link"):
+     "drive:FILE_ID",
+   If all photos are on the same host/folder, put it in BASE_URL and
+   then write only the file names, e.g. "001.jpg".
+   Optional: add  ratio: 1.5  (width / height) to an object to avoid layout jumps.
+   Layout adapts automatically to each photo's own shape (portrait / landscape).
+   Leave the list EMPTY and the page finds the photos in your GitHub folder by itself.
+   ========================================================= */
+const THUMB_MODE = "canvas";  // how thumbnails are made when you give only ONE link per photo:
+                              //  "canvas" = the visitor's browser shrinks it automatically (private, no extra service)
+                              //  "proxy"  = a free image service (wsrv.nl) shrinks it on the fly (fastest, but photos pass through it)
+                              //  "off"    = show the original as is
+const THUMB_SIZE = 800;       // longest side of the auto thumbnail, in pixels
+/* ---- AUTO-DETECT photos from your GitHub repository (used when PHOTOS below is empty) ---- */
+const AUTO_DETECT  = true;
+const PHOTO_FOLDER = "";   // "" = same folder as this page (the main folder), or e.g. "photos"
+const GITHUB = { user:"", repo:"", branch:"" };  // leave empty on github.io: taken from the page address.
+                                                 // Fill in only if you use a custom domain.
+const BASE_URL = "";   // e.g. "https://cdn.example.com/talia/"  (optional)
+const PHOTOS = [
+  // "https://your-host.com/photos/001.jpg",
+  // "https://your-host.com/photos/002.jpg",
+  // { thumb: "https://your-host.com/small/003.jpg", full: "https://your-host.com/full/003.jpg" },
+  // "drive:1AbCdEfGhIjKlMnOpQrStUvWxYz",
+];
+const FILE_PREFIX = "Talia-Birthday-";
+
+/* ---------- demo placeholders (only used when PHOTOS is empty) ---------- */
+function demo(i){
+  const ratios=[[600,800],[800,600],[600,600],[600,900],[800,560],[600,750]];
+  const [w,h]=ratios[i%ratios.length];
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1a3a"/><stop offset="1" stop-color="#0b0810"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/><text x="50%" y="50%" fill="#b8498a" font-family="serif" font-size="${w/9}" text-anchor="middle">Photo ${i+1}</text></svg>`;
+  const u="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+  return {thumb:u,full:u,demo:true,ratio:w/h};
+}
+function normalize(p){
+  const j=u=>/^(https?:|data:|\/\/|\/)/i.test(u)?u:BASE_URL+u;
+  if(typeof p==="string"){
+    if(p.startsWith("drive:")){
+      const id=p.slice(6).trim();
+      return {thumb:`https://drive.google.com/thumbnail?id=${id}&sz=w1000`,
+              view:`https://drive.google.com/thumbnail?id=${id}&sz=w2000`,
+              full:`https://drive.google.com/uc?export=download&id=${id}`};
+    }
+    return {thumb:j(p),full:j(p),auto:true};
+  }
+  return {thumb:j(p.thumb||p.full),full:j(p.full||p.thumb),view:p.view?j(p.view):undefined,auto:!p.thumb,ratio:p.ratio};
+}
+let LIST = [];
+
+/* ---------- party decorations ---------- */
+(function(){
+  const cols=["#ff7cc4","#ffd36e","#62e6d4","#b693ff","#ffffff"];
+  const cf=document.getElementById("confetti");
+  for(let i=0;i<46;i++){
+    const e=document.createElement("i");
+    e.style.left=Math.random()*100+"%";
+    e.style.background=cols[i%cols.length];
+    e.style.animationDuration=(6+Math.random()*7)+"s";
+    e.style.animationDelay=(-Math.random()*12)+"s";
+    if(i%3===0){e.style.borderRadius="50%";e.style.width=e.style.height="9px"}
+    cf.appendChild(e);
+  }
+})();
+
+/* ---------- helpers ---------- */
+const DL_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>';
+const pad=n=>String(n+1).padStart(3,"0");
+const extOf=p=>{const m=p.match(/\.(jpe?g|png|webp|gif|svg)(\?|$)/i);return m?m[1].toLowerCase():(p.startsWith("data:image/svg")?"svg":"jpg")};
+
+async function download(i,btn){
+  const item=LIST[i], name=FILE_PREFIX+pad(i)+"."+extOf(item.full);
+  const old=btn&&btn.innerHTML;
+  if(btn){btn.disabled=true;btn.innerHTML=DL_ICON+" Preparing…";}
+  try{
+    const r=await fetch(item.full); if(!r.ok) throw 0;
+    const blob=await r.blob(), url=URL.createObjectURL(blob);
+    const a=document.createElement("a"); a.href=url; a.download=name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+  }catch(e){
+    /* fallback: browser handles the file directly */
+    const a=document.createElement("a"); a.href=item.full; a.download=name; a.target="_blank"; a.rel="noopener";
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  if(btn){btn.disabled=false;btn.innerHTML=old;}
+}
+
+/* ---------- auto-detect photos in the repo folder ---------- */
+const IMG_RE=/\.(jpe?g|png|webp|gif|avif)$/i;
+const natural=(a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:"base"});
+async function detectPhotos(){
+  const folder=PHOTO_FOLDER.replace(/^\/+|\/+$/g,"");
+  const prefix=folder?folder+"/":"";
+  const toUrls=names=>names.filter(n=>typeof n==="string"&&IMG_RE.test(n)).sort(natural).map(n=>prefix+encodeURIComponent(n));
+
+  /* 1) photos.json written by the optional GitHub Action (fast, no limits) */
+  try{
+    const r=await fetch(prefix+"photos.json",{cache:"no-cache"});
+    if(r.ok){
+      const a=await r.json();
+      const enc=pth=>String(pth).split("/").map(encodeURIComponent).join("/");
+      const items=(Array.isArray(a)?a:[]).map(x=>typeof x==="string"?{name:x}:x)
+        .filter(x=>x&&typeof x.name==="string"&&IMG_RE.test(x.name)).sort((x,y)=>natural(x.name,y.name));
+      if(items.length) return items.map(x=>x.thumb
+        ? {thumb:prefix+enc(x.thumb), full:prefix+encodeURIComponent(x.name), ratio:(x.w&&x.h)?x.w/x.h:undefined}
+        : prefix+encodeURIComponent(x.name));
+    }
+  }catch(e){}
+
+  /* 2) GitHub's public API lists the folder */
+  let user=GITHUB.user, repos=GITHUB.repo?[GITHUB.repo]:[];
+  const m=location.hostname.match(/^([^.]+)\.github\.io$/i);
+  if(!user&&m){
+    user=m[1];
+    const seg=location.pathname.split("/").filter(Boolean)[0];
+    if(seg&&!/\.html?$/i.test(seg)) repos.push(seg);
+    repos.push(user+".github.io");
+  }
+  if(!user||!repos.length) return [];
+  for(const repo of repos){
+    try{
+      const q=GITHUB.branch?"?ref="+encodeURIComponent(GITHUB.branch):"";
+      const r=await fetch(`https://api.github.com/repos/${user}/${repo}/contents/${folder}${q}`);
+      if(!r.ok) continue;
+      const a=await r.json();
+      const names=(Array.isArray(a)?a:[]).filter(f=>f.type==="file").map(f=>f.name);
+      const u=toUrls(names); if(u.length) return u;
+    }catch(e){}
+  }
+  return [];
+}
+
+/* ---------- automatic thumbnails ---------- */
+const PROXY=u=>"https://wsrv.nl/?url="+encodeURIComponent(u)+"&w="+THUMB_SIZE+"&q=75&output=jpg";
+const tq=[]; let tbusy=0;
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){io.unobserve(e.target);tq.push(e.target);pump();}
+}),{rootMargin:"600px"});
+function queueThumb(img,full){const ph=img.parentElement;ph._img=img;ph._full=full;io.observe(ph);}
+function pump(){
+  while(tbusy<3&&tq.length){
+    const ph=tq.shift();tbusy++;
+    makeThumb(ph._full).then(u=>{ph._img.src=u},()=>{ph._img.src=ph._full}).finally(()=>{tbusy--;pump()});
+  }
+}
+function makeThumb(url){return new Promise((res,rej)=>{
+  const im=new Image(); im.crossOrigin="anonymous";
+  im.onload=()=>{try{
+    const k=Math.min(1,THUMB_SIZE/Math.max(im.naturalWidth,im.naturalHeight));
+    const c=document.createElement("canvas");
+    c.width=Math.round(im.naturalWidth*k); c.height=Math.round(im.naturalHeight*k);
+    c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+    c.toBlob(b=>b?res(URL.createObjectURL(b)):rej(),"image/jpeg",0.8);
+  }catch(e){rej(e)}};
+  im.onerror=rej; im.src=url;
+});}
+
+/* ---------- build gallery ---------- */
+const grid=document.getElementById("grid");
+function buildGallery(){
+grid.innerHTML="";
+LIST.forEach((p,i)=>{
+  const c=document.createElement("article"); c.className="card";
+  if(p.auto&&THUMB_MODE==="proxy") p.thumb=PROXY(p.full);
+  const canvasMode=p.auto&&THUMB_MODE==="canvas";
+  c.innerHTML=`<a class="ph" href="${p.full}" aria-label="Open photo ${i+1}"><img loading="lazy" decoding="async" alt="Birthday photo ${i+1}" ${canvasMode?"":`src="${p.thumb}"`}></a>
+  <button class="dl">${DL_ICON} Download</button>`;
+  const img=c.querySelector("img");
+  if(canvasMode) queueThumb(img,p.full);
+  c.style.setProperty("--r",p.ratio||1.5);
+  const shown=()=>{img.classList.add("loaded");
+    if(img.naturalWidth) c.style.setProperty("--r",(img.naturalWidth/img.naturalHeight).toFixed(3));};
+  img.addEventListener("load",shown);
+  if(img.complete&&img.naturalWidth) shown();
+  c.querySelector(".ph").addEventListener("click",e=>{e.preventDefault();openLb(i)});
+  c.querySelector(".dl").addEventListener("click",e=>download(i,e.currentTarget));
+  grid.appendChild(c);
+});
+}
+
+/* ---------- lightbox ---------- */
+const lb=document.getElementById("lb"),lbImg=document.getElementById("lbImg"),lbDl=document.getElementById("lbDl");
+let cur=0;
+lbDl.innerHTML=DL_ICON+" Download";
+function openLb(i){
+  cur=(i+LIST.length)%LIST.length;
+  const my=cur, it=LIST[my];
+  const quick=grid.querySelectorAll(".card img")[my];
+  lbImg.src=(quick&&quick.currentSrc)||it.thumb;            /* instant: thumbnail is already loaded */
+  lb.classList.add("open");document.body.style.overflow="hidden";
+  const big=new Image();
+  big.onload=()=>{ if(cur===my&&lb.classList.contains("open")) lbImg.src=big.src; };   /* then swap to full quality */
+  big.src=it.view||it.full;
+  [my+1,my-1].forEach(k=>{const n=LIST[(k+LIST.length)%LIST.length];if(n){new Image().src=n.view||n.full;}});  /* preload neighbours */
+}
+function closeLb(){lb.classList.remove("open");document.body.style.overflow="";lbImg.src=""}
+document.getElementById("lbX").onclick=closeLb;
+document.getElementById("lbP").onclick=()=>openLb(cur-1);
+document.getElementById("lbN").onclick=()=>openLb(cur+1);
+lbDl.onclick=()=>download(cur,lbDl);
+lb.addEventListener("click",e=>{if(e.target===lb)closeLb()});
+document.addEventListener("keydown",e=>{
+  if(!lb.classList.contains("open"))return;
+  if(e.key==="Escape")closeLb();
+  if(e.key==="ArrowLeft")openLb(cur-1);
+  if(e.key==="ArrowRight")openLb(cur+1);
+});
+let tx=null;
+lb.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
+lb.addEventListener("touchend",e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)openLb(cur+(d<0?1:-1));tx=null});
+
+/* ---------- start ---------- */
+(async function init(){
+  let src=PHOTOS;
+  if(!src.length&&AUTO_DETECT){
+    grid.innerHTML='<p class="state">Loading photos…</p>';
+    src=await detectPhotos();
+  }
+  if(src.length){ LIST=src.map(normalize); }
+  else if(location.protocol==="file:"||/^(localhost|127\.)/.test(location.hostname)){
+    LIST=Array.from({length:9},(_,i)=>demo(i));          /* local preview: show demo placeholders */
+  }else{
+    grid.innerHTML='<p class="state">No photos found yet.</p>';
+    document.querySelector(".allwrap").style.display="none";
+    return;
+  }
+  buildGallery();
+})();
+
+/* ---------- download all ---------- */
+document.getElementById("allBtn").onclick=async e=>{
+  const b=e.currentTarget,t=b.textContent;b.disabled=true;
+  for(let i=0;i<LIST.length;i++){
+    b.textContent=`Downloading ${i+1} / ${LIST.length}`;
+    await download(i); await new Promise(r=>setTimeout(r,700));
+  }
+  b.textContent=t;b.disabled=false;
+};
+</script>
+</body>
+</html>

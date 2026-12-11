@@ -1,0 +1,50 @@
+# Makes small fast thumbnails + a photo list automatically every time you upload photos.
+# Put this file in your repo at  .github/workflows/photos-list.yml
+name: Make thumbnails and photo list
+on:
+  push:
+    paths-ignore:
+      - 'photos.json'
+      - '**/photos.json'
+      - 'thumbs/**'
+      - '**/thumbs/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  FOLDER: "."          # same folder as index.html. Use "photos" if your photos are in a "photos" folder
+  THUMB_SIZE: "800"    # longest side of the thumbnail in pixels
+  THUMB_QUALITY: "72"
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build thumbnails and photos.json
+        run: |
+          cd "$FOLDER"
+          mkdir -p thumbs
+          ls -1 | grep -iE '\.(jpe?g|png|webp|gif|avif)$' | sort -V > /tmp/names.txt || true
+          : > /tmp/items.ndjson
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            t="thumbs/$f.jpg"
+            if [ ! -s "$t" ]; then
+              convert "${f}[0]" -auto-orient -resize "${THUMB_SIZE}x${THUMB_SIZE}>" \
+                -background white -alpha remove -alpha off \
+                -strip -interlace Plane -quality "$THUMB_QUALITY" "$t" 2>/dev/null || true
+            fi
+            if [ -s "$t" ]; then
+              read -r w h < <(identify -format "%w %h\n" "$t")
+              jq -nc --arg n "$f" --arg t "$t" --argjson w "$w" --argjson h "$h" '{name:$n,thumb:$t,w:$w,h:$h}' >> /tmp/items.ndjson
+            else
+              jq -nc --arg n "$f" '{name:$n}' >> /tmp/items.ndjson
+            fi
+          done < /tmp/names.txt
+          jq -s . /tmp/items.ndjson > photos.json
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Update thumbnails and photo list" && git push)
