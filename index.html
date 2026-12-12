@@ -199,7 +199,8 @@ const THUMB_MODE = "canvas";  // how thumbnails are made when you give only ONE 
                               //  "canvas" = the visitor's browser shrinks it automatically (private, no extra service)
                               //  "proxy"  = a free image service (wsrv.nl) shrinks it on the fly (fastest, but photos pass through it)
                               //  "off"    = show the original as is
-const THUMB_SIZE = 800;       // longest side of the auto thumbnail, in pixels
+const THUMB_SIZE = 800;       // longest side of the grid thumbnail, in pixels (Drive and canvas both use this)
+const VIEW_SIZE  = 2000;      // longest side of the big image in the lightbox, in pixels
 /* ---- AUTO-DETECT photos from your GitHub repository (used when PHOTOS below is empty) ---- */
 const AUTO_DETECT  = true;
 const PHOTO_FOLDER = "";   // "" = same folder as this page (the main folder), or e.g. "photos"
@@ -208,13 +209,59 @@ const GITHUB = { user:"", repo:"", branch:"" };  // leave empty on github.io: ta
 /* ---- GOOGLE DRIVE FOLDER (used when PHOTOS below is empty). Photos live in Drive, page lists them. ----
    1) Put photos in a Drive folder -> Share -> General access: "Anyone with the link" (Viewer)
    2) folder: paste the folder link (or its ID).  apiKey: your free Google API key (see my instructions) */
-const DRIVE = { folder:"https://drive.google.com/drive/folders/1iU6SUNr-G_iJ2RaVChjxwet0oIQei618?usp=drive_link", apiKey:"" };
+const DRIVE = { folder:"", apiKey:"" };
 const BASE_URL = "";   // e.g. "https://cdn.example.com/talia/"  (optional)
 const PHOTOS = [
-  // "https://your-host.com/photos/001.jpg",
-  // "https://your-host.com/photos/002.jpg",
-  // { thumb: "https://your-host.com/small/003.jpg", full: "https://your-host.com/full/003.jpg" },
-  // "drive:1AbCdEfGhIjKlMnOpQrStUvWxYz",
+  "drive:15Px-tvAwma4upw4GiLUS9pyrA-fzg64c",
+  "drive:1lDzXfR1S3FzuBPUwO4oepjw3LGhPBphY",
+  "drive:1CydQ_sAEj5u2ndJtHRCubBZ_nKA1xkdw",
+  "drive:1XJHKXN8wzixsyEhzBnpDMlbAiw3hYysg",
+  "drive:1QYMI0Z0iLAb3ypcugpF6p9j6m1f5zblE",
+  "drive:11ZUjM9P3YVqbD76CcvXayx92JqbkxlpG",
+  "drive:1TOqsia5qbsJcz-HrkI29HYk2eeocf7OM",
+  "drive:1iKeLR86Gm_y71kwuw5RnITfTtVHgvE1n",
+  "drive:1MeXeSDh4uS2Svcz_9r7bUbmjnITRy_1l",
+  "drive:1-ifo39AFjH07tmyiPnT9zXKis_a1VPdK",
+  "drive:1bbZuuA37NV1g8EPeoGdvNbrNMrL798CL",
+  "drive:1V1BCDGTQhPfOy6HdAFIIEre4Wp9PILtf",
+  "drive:1FpzOKAzomRkSHdlEs7WFHHIJ4nCpMhUF",
+  "drive:1tQNicivWRhQu-eCWIliQ7n4NXEhW-TxL",
+  "drive:1qbfPO4wn3rU5x5iL-L-figoVR0muNyOd",
+  "drive:1KzGNDWtCLSZoDd9AWZufOyrm_TPclyMI",
+  "drive:1yVFPsEwj4R5Ev7FjbEQwm7qBKmqXNLRq",
+  "drive:1F-sJaITw0TdvmTRkxTAKD_roN_qVibko",
+  "drive:19CE2P8FmEpYOWvR22Ob0duPc05O3R739",
+  "drive:19p5gowMQ_twk23Dpl_3uEVyn3Qma0-v2",
+  "drive:1WhawFPrEe6Z7pQMmaS1d_MKSArSfW7bC",
+  "drive:10-lybFV8NQ2ETQM-vJmOJW55Am0kA1r3",
+  "drive:12gC4A1r7sKI5ho8xvSf30Qk4MTiCaOtC",
+  "drive:1VZJuQGomVyAWo3-eWxOIERxE4ujnkvFy",
+  "drive:11NUGVTvhHj6YWJ2HCp1Ki0nUcds3xpXI",
+  "drive:1knBf6YZ2k7wgsVm2o1jAH8HsAuzXQeYB",
+  "drive:1Yg0009aS_WCB6vJmuy2o4xnn5UkIagmS",
+  "drive:1vRDO-adO32aCrC3_rt7K_X8a6WnQdo3f",
+  "drive:1Q6BCdrLBHTmBuE2UbdG6gBeVlNXqr29v",
+  "drive:1JSi2wToOH9-HYlaEDKw2haVMdrn0O9nu",
+  "drive:1fHg6jImY-14KbYml8AxQReM-CmGVBp9u",
+  "drive:1q8E313sLT8F5Be7GeRulVf8np33gLPIg",
+  "drive:1abmFGab1qzX3XLIFSKB6xy3kTdacAw3w",
+  "drive:1NcpND2yKzVHe10L6p9JhOgsVzhKBt4LU",
+  "drive:1kfAGnaCX9grzPvIjPQQxTJiYJkdg-nj7",
+  "drive:1DuLlZIWkzXjk1Ct40zO9ZvxHTaQnWvh_",
+  "drive:1UxxI7Kd6bGQ7-ZHrnziQPr9X-N7-Rxct",
+  "drive:1x8VcsiWQ8s39bpPe-I3jl8ql3-WJnq4o",
+  "drive:1PhN3seeX3bukWJjYHah9eLF2cxZt4C44",
+  "drive:1gEK9BtZRWrS6pUQ6eP5jzv4YynyC-EpD",
+  "drive:1qZ8ZLRxNK00Q6tBYVY49MTdQr8TwLPrW",
+  "drive:1fRZwykQ7vDnmbztcc6tcVzWjT44w_HTp",
+  "drive:1gHfCzR_JYMmHAYxm8Kg07MgW0gVFcJWq",
+  "drive:19vBuDE2bWgTqvDhGh57vJQdZ-Zk_7PwE",
+  "drive:1xrtC96yfSt_LyiE1x68aB35q_ahMtiMN",
+  "drive:19vRbvv83zdQDNNyHunk9dVZ-OMWL3VrJ",
+  "drive:1lcxw0sh24iCdqvk7oms_Ym7KVpgRbkjX",
+  "drive:1ZWukiiTbqnr_R848XtPtmhV2siUx-kFC",
+  "drive:1oeAsj6-fSBnTzmjPJidJXzcYyos86zqd",
+  "drive:1RX8EFQeStoe0KpPc9JD79UgC4w52lTCi"
 ];
 const FILE_PREFIX = "Talia-Birthday-";
 
@@ -229,8 +276,8 @@ function demo(i){
 const DRIVE_RE=[/^drive:\s*([\w-]+)$/i,/drive\.google\.com\/file\/d\/([\w-]+)/i,/(?:drive|docs)\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([\w-]+)/i];
 function driveId(str){for(const re of DRIVE_RE){const m=str.match(re);if(m)return m[1];}return null;}
 function driveItem(id,ratio){return {
-  thumb:`https://drive.google.com/thumbnail?id=${id}&sz=w800`,
-  view:`https://drive.google.com/thumbnail?id=${id}&sz=w2000`,
+  thumb:`https://drive.google.com/thumbnail?id=${id}&sz=w${THUMB_SIZE}`,
+  view:`https://drive.google.com/thumbnail?id=${id}&sz=w${VIEW_SIZE}`,
   full:`https://drive.google.com/uc?export=download&id=${id}`,
   drive:true, ratio};}
 function normalize(p){
